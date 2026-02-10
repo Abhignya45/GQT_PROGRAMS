@@ -1,0 +1,464 @@
+package com.gqt.gqtcorejava.Project;
+import java.util.Scanner;
+
+public class Project {
+    static final String GREEN  = "\u001B[32m";
+    static final String RED    = "\u001B[31m";
+    static final String BLUE   = "\u001B[34m";
+    static final String PURPLE = "\u001B[35m";
+    static final String YELLOW = "\u001B[33m";
+    static final String RESET  = "\u001B[0m";
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter candidate details ");
+        System.out.println("Enter Name : ");
+        String name = sc.next();
+        int prize = 0;
+        boolean audienceUsed = false;
+        boolean fiftyUsed = false;
+        char ans;
+        System.out.println("===== WELCOME TO JAVA QUIZ GAME =====");
+        // ================= QUESTION 1 =================
+        System.out.println("\nQ1: Which company developed Java?");
+        System.out.println("A. Microsoft");
+        System.out.println("B. Sun Microsystems");
+        System.out.println("C. Oracle");
+        System.out.println("D. Google");
+        System.out.println("E. Lifeline");
+        ans = sc.next().toUpperCase().charAt(0);
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:10%  B:70%  C:10%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("B. Sun Microsystems");
+                    System.out.println("C. Oracle");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:10%  B:70%  C:10%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("B. Sun Microsystems");
+                System.out.println("C. Oracle");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'B') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 1000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 2 =================
+        System.out.println("\nQ2: Java is a ____ language");
+        System.out.println("A. Low-level");
+        System.out.println("B. Machine-level");
+        System.out.println("C. High-level");
+        System.out.println("D. Assembly");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:5%  B:5%  C:85%  D:5%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("C. High-level");
+                    System.out.println("A. Low-level");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:5%  B:5%  C:85%  D:5%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("C. High-level");
+                System.out.println("A. Low-level");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'C') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 2000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 3 =================
+        System.out.println("\nQ3: Keyword to create object?");
+        System.out.println("A. class");
+        System.out.println("B. object");
+        System.out.println("C. new");
+        System.out.println("D. create");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:5%  B:5%  C:80%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("B. object");
+                    System.out.println("C. new");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:5%  B:5%  C:80%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("B. object");
+                System.out.println("C. new");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'C') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 3000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 4 =================
+        System.out.println("\nQ4: What does JVM stand for?");
+        System.out.println("A. Java Virtual Machine");
+        System.out.println("B. Java Verified Method");
+        System.out.println("C. Java Vector Module");
+        System.out.println("D. Java Value Manager");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:75%  B:10%  C:5%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("A. Java Virtual Machine");
+                    System.out.println("B. Java Verified Method");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:75%  B:10%  C:5%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("A. Java Virtual Machine");
+                System.out.println("B. Java Verified Method");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'A') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 5000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 5 =================
+        System.out.println("\nQ5: Main method return type?");
+        System.out.println("A. int");
+        System.out.println("B. String");
+        System.out.println("C. void");
+        System.out.println("D. boolean");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:10%  B:10%  C:70%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("C. void");
+                    System.out.println("A. int");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:10%  B:10%  C:70%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("C. void");
+                System.out.println("A. int");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'C') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 10000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 6 =================
+        System.out.println("\nQ6: Access specifier for same class?");
+        System.out.println("A. public");
+        System.out.println("B. protected");
+        System.out.println("C. private");
+        System.out.println("D. default");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:15%  B:10%  C:65%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("C. private");
+                    System.out.println("A. public");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:15%  B:10%  C:65%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("C. private");
+                System.out.println("A. public");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'C') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 20000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 7 =================
+        System.out.println("\nQ7: Java supports ____ inheritance");
+        System.out.println("A. single");
+        System.out.println("B. multiple");
+        System.out.println("C. multilevel");
+        System.out.println("D. hierarchical");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:75%  B:5%  C:10%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("A. single");
+                    System.out.println("B. multiple");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:75%  B:5%  C:10%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("A. single");
+                System.out.println("B. multiple");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'A') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 40000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 8 =================
+        System.out.println("\nQ8: Keyword for exception handling?");
+        System.out.println("A. try");
+        System.out.println("B. throw");
+        System.out.println("C. catch");
+        System.out.println("D. finally");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:70%  B:10%  C:10%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("A. try");
+                    System.out.println("B. throw");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:70%  B:10%  C:10%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("A. try");
+                System.out.println("B. throw");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'A') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 80000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 9 =================
+        System.out.println("\nQ9: Interface methods are by default?");
+        System.out.println("A. public");
+        System.out.println("B. private");
+        System.out.println("C. protected");
+        System.out.println("D. default");
+        System.out.println("E. Lifeline");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans == 'E') {
+            if (!audienceUsed && !fiftyUsed) {
+                System.out.println("\n1. Audience Poll  2. 50-50");
+                ans = sc.next().toUpperCase().charAt(0);
+                if (ans == '1') {
+                    audienceUsed = true;
+                    System.out.println(BLUE + "Audience Poll:" + RESET);
+                    System.out.println("A:80%  B:5%  C:5%  D:10%");
+                } else if (ans == '2') {
+                    fiftyUsed = true;
+                    System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                    System.out.println("A. public");
+                    System.out.println("D. default");
+                }
+            } else if (!audienceUsed) {
+                audienceUsed = true;
+                System.out.println(BLUE + "Audience Poll:" + RESET);
+                System.out.println("A:80%  B:5%  C:5%  D:10%");
+            } else if (!fiftyUsed) {
+                fiftyUsed = true;
+                System.out.println(PURPLE + "50-50 Lifeline:" + RESET);
+                System.out.println("A. public");
+                System.out.println("D. default");
+            } else {
+                System.out.println(YELLOW + "No lifelines available. Please select A-D." + RESET);
+            }
+            ans = sc.next().toUpperCase().charAt(0);
+        }
+
+        if (ans != 'A') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+        prize += 160000;
+        System.out.println(GREEN + "Correct answer "+ name +" your won Prize: ₹" + prize + RESET);
+
+        // ================= QUESTION 10 (NO LIFELINES) =================
+        System.out.println("\nQ10 (NO LIFELINES): Keyword for inheritance?");
+        System.out.println("A. implement");
+        System.out.println("B. inherit");
+        System.out.println("C. extends");
+        System.out.println("D. super");
+
+        ans = sc.next().toUpperCase().charAt(0);
+
+        if (ans != 'C') {
+            System.out.println(RED + "Wrong Answer! You won ₹" + prize + RESET);
+            sc.close();
+            return;
+        }
+
+        prize += 320000;
+        System.out.println(GREEN + "CONGRATULATIONS " + RESET);
+        System.out.println(GREEN + "You won ₹" + prize + " ! You done a great job!" + RESET);
+
+        sc.close();
+    }
+}
